@@ -73,6 +73,20 @@ def test_adjust_line_length():
     assert Segment.adjust_line_length(line, 5) == line
 
 
+def test_adjust_line_length_precomputed_length():
+    line = [Segment("Hello", "foo")]
+    assert Segment.adjust_line_length(line, 10, style="bar", line_length=5) == [
+        Segment("Hello", "foo"),
+        Segment("     ", "bar"),
+    ]
+
+    line = [Segment("H"), Segment("ello, World!")]
+    assert Segment.adjust_line_length(line, 5, line_length=13) == [
+        Segment("H"),
+        Segment("ello"),
+    ]
+
+
 def test_get_line_length():
     assert Segment.get_line_length([Segment("foo"), Segment("bar")]) == 6
 
